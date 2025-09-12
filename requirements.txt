@@ -1,0 +1,10 @@
+# Local setup with Gemini API
+mem0ai>=0.1.0
+chromadb>=0.4.0
+transformers>=4.21.0
+sentence-transformers>=2.2.0
+torch>=2.0.0
+python-dotenv>=1.0.0
+google-genai>=0.8.0
+google-generativeai>=0.8.0
+# ollama>=0.5.0
