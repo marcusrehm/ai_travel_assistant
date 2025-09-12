@@ -1,4 +1,4 @@
-# Travel Assistant AI
+# AI Travel Assistant
 
 A personal travel assistant powered by Google Gemini and Mem0 for persistent memory.
 
