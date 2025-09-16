@@ -2,6 +2,11 @@
 
 A personal travel assistant powered by Google Gemini and Mem0 for persistent memory.
 
+## Versions Available
+
+- **`travel_assistant.py`**: Original version with direct mem0 integration
+- **`travel_assistant_langchain.py`**: **NEW** LangChain agent version with mem0 exposed as structured tools
+
 ## Getting Free API Keys
 
 ### Google Gemini API Key (FREE)
@@ -47,8 +52,14 @@ pip install -r requirements.txt
 
 ### 4. Run the Application
 
+#### Original Version:
 ```bash
 python travel_assistant.py
+```
+
+#### LangChain Version:
+```bash
+python travel_assistant_langchain.py
 ```
 
 ## Usage
@@ -66,7 +77,34 @@ python travel_assistant.py
 
 ## Technical Details
 
+### Original Version
 - **LLM**: Google Gemini 1.5 Flash
 - **Memory System**: Mem0 with Chroma DB for vector storage
-- **Embeddings**: Hugging Face sentence-transformers/all-MiniLM-L6-v2
+- **Embeddings**: Google text-embedding-004 model
 - **Storage**: Local file-based storage (no external database required)
+
+### LangChain Version
+- **Framework**: LangChain ReAct Agent
+- **LLM**: Custom Gemini LLM wrapper for LangChain
+- **Tools**: Mem0 exposed as 4 structured tools:
+  - `add_memory`: Store user information and preferences
+  - `search_memory`: Find relevant past information
+  - `get_all_memory`: Retrieve all stored memories for a user
+  - `delete_memory`: Remove specific memories
+- **Agent Type**: ReAct (Reasoning + Acting) pattern
+- **Memory System**: Same mem0 + ChromaDB backend
+- **Benefits**: Enhanced reasoning, better tool usage, extensible agent architecture
+
+## Key Differences: Original vs LangChain Version
+
+| Feature | Original | LangChain |
+|---------|----------|-----------|
+| Architecture | Direct API calls | Agent-based with tools |
+| Memory Access | Direct method calls | Through structured tools |
+| Reasoning | Simple context injection | ReAct reasoning pattern |
+| Extensibility | Manual integration | Easy tool addition |
+| Debugging | Basic print statements | Verbose agent execution |
+| Error Handling | Try/catch blocks | Agent error handling |
+| Tool Usage | Hardcoded logic | Dynamic tool selection |
+
+The LangChain version provides better reasoning capabilities and makes it easier to extend with additional tools while maintaining the same underlying memory system.
