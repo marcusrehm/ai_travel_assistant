@@ -16,6 +16,8 @@ from langchain_core.outputs import LLMResult, Generation
 # Load environment variables from .env file
 load_dotenv()
 
+GEMINI_MODEL = "gemini-2.5-flash-lite"
+
 # Configuration optimized to reduce mem0 JSON parsing issues
 config = {
     "embedder": {
@@ -34,7 +36,7 @@ config = {
     "llm": {
         "provider": "gemini",
         "config": {
-            "model": "models/gemini-1.5-flash",
+            "model": GEMINI_MODEL,
             "temperature": 0,
         },
     },
@@ -111,7 +113,7 @@ class GeminiLLM(BaseLLM):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-        self._client = genai.GenerativeModel('gemini-1.5-flash')
+        self._client = genai.GenerativeModel(GEMINI_MODEL)
     
     @property
     def client(self):

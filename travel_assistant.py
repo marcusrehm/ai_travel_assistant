@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+GEMINI_MODEL = "gemini-2.5-flash-lite"
+
 # Configuration optimized to reduce mem0 JSON parsing issues
 config = {
     "embedder": {
@@ -25,7 +27,7 @@ config = {
     "llm": {
         "provider": "gemini",
         "config": {
-            "model": "models/gemini-1.5-flash",
+            "model": GEMINI_MODEL,
             "temperature": 0,
         },
     },
@@ -36,7 +38,7 @@ class PersonalTravelAssistant:
     def __init__(self):
         # Initialize Gemini client
         genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-        self.client = genai.GenerativeModel('gemini-1.5-flash')
+        self.client = genai.GenerativeModel(GEMINI_MODEL)
         try:
             self.memory = Memory.from_config(config)
             print("✅ Memory system initialized successfully")
